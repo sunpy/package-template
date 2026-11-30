@@ -40,10 +40,10 @@ open_astronomy_package_template_example = "{{ cookiecutter.module_name }}.exampl
 {% endif -%}
 [project.optional-dependencies]
 tests = [
-  "pytest",
-  "pytest-doctestplus",
-  "pytest-cov",
-  "pytest-xdist",
+  "pytest>=8.3.0",
+  "pytest-doctestplus>=1.7.1",
+  "pytest-cov>=5.0.0",
+  "pytest-xdist>=3.6.1",
 ]
 docs = [
   "sphinx",
@@ -170,3 +170,12 @@ RF101 = "ruff extended linting option disabled, enable to use bugbear"
   directory = "trivial"
   name = "Internal Changes"
   showcontent = true
+{%- if cookiecutter.oldestdeps_uv_resolution != 'lowest-direct' %}
+
+[tool.uv]
+# These are indirect dependencies which are incompatible with the oldestdeps job.
+# Each time you do a dependency update this list should be re-evaluated.
+constraint-dependencies = [
+  # "zarr>=2.15.0",  # reproject
+]
+{%- endif -%}

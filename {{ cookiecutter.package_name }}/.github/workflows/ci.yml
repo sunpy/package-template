@@ -79,6 +79,7 @@ jobs:
         - windows: py{{ pys | first | replace('.', '') }}
         - macos: py{{ pys[1] | replace('.', '') }}
         - linux: py{{ pys | first | replace('.', '') }}-oldestdeps
+          toxdeps: tox-uv tox-pypi-filter pip
         - linux: py{{ pys | last | replace('.', '') }}-devdeps
 
   docs:

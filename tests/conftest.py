@@ -97,6 +97,7 @@ def bake_examples_compiled(cookies):
             "author_name": "test",
             "use_extended_ruff_linting": "n",
             "issue_tracker_url": "https://github.com/sunpy/sunpy/issues",
+            "oldestdeps_uv_resolution": "lowest",
         }
     )
     return _handle_cookiecutter_errors(result)

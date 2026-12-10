@@ -54,7 +54,7 @@ jobs:
         env:
           REPOS_INPUT: ${{ inputs.repos }}
         run: |
-          DEFAULT='["sunpy/sunpy","sunpy/ndcube","sunpy/sunkit-magex","sunpy/streamtracer","sunpy/sunkit-dem","sunpy/mpl-animators","sunpy/sunkit-image","sunpy/sunkit-pyvista","sunpy/sunkit-instruments","sunpy/drms","sunpy/sunraster","sunpy/sunkit-spex","sunpy/radiospectra"]'
+          DEFAULT='["sunpy/sunpy","sunpy/ndcube","sunpy/sunkit-magex","sunpy/streamtracer","sunpy/sunkit-dem","sunpy/mpl-animators","sunpy/sunkit-image","sunpy/sunkit-pyvista","sunpy/sunkit-instruments","sunpy/drms","sunpy/sunraster","sunpy/sunkit-spex","sunpy/radiospectra","sunpy/pyflct"]'
 
           if [ -n "$REPOS_INPUT" ]; then
             # Convert the comma-separated input into a JSON array

@@ -44,7 +44,7 @@ jobs:
           python-version: "{{ supported_python_versions.split(',') | last | trim }}"
 
       - name: Install Copier
-        run: python -m pip install copier
+        run: python -m pip install copier jinja2-time
 
       - name: Check if update is available
         id: check
@@ -70,11 +70,14 @@ jobs:
             EXTRA_ARGS=(--data-file /tmp/update-data.yml)
           fi
 
-          set +e
           copier update --trust --defaults --conflict inline "${EXTRA_ARGS[@]}"
-          CONFLICTS=$?
-          set -e
 
+          # copier exits 0 even when it leaves inline conflict markers, so
+          # the markers are the only reliable conflict signal.
+          CONFLICTS=0
+          if git grep -l '^<<<<<<< ' 2>/dev/null; then
+            CONFLICTS=1
+          fi
           echo "conflicts=$CONFLICTS" >> "$GITHUB_OUTPUT"
           git restore --staged .
 

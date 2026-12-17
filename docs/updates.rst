@@ -16,12 +16,12 @@ The choice between the per-repo and centralised updater is based on whether your
 Centralised updater (SunPy org packages)
 ----------------------------------------
 
-If your package lives under the SunPy org, you should have it listed in the ``centralised_cruft_update.yml`` workflow file in the template repo.
+If your package lives under the SunPy org, you should have it listed in the ``centralised_update.yml`` workflow file in the template repo.
 Only SunPy org repos are supported for this because of GitHub token permissions.
 
 The workflow runs whenever there is an update to the template, if an existing update PR is open then it will be updated else, a new one will be opened.
-If there are cruft update conflicts the PR will be opened as a draft.
-The best way to fix cruft conflicts is to edit the files using the GitHub web UI, as generally they are easy to change.
+If there are update conflicts the PR will be opened as a draft.
+The best way to fix update conflicts is to edit the files using the GitHub web UI, as generally they are easy to change.
 It is always worth bearing in mind that the less you deviate from the template the less conflicts are likely to occur.
 If you want to discard the changes on an open update PR (e.g. manual conflict fixes that have gone wrong), you can run the workflow manually with the ``recreate`` option, which closes any open update PRs and recreates them from the upstream default branch.
 
@@ -32,7 +32,7 @@ If your repo isn't under the SunPy org then you can enable the ``include_cruft_u
 This workflow runs weekly, or on demand, and pulls the latest changes into your package.
 If this workflow fails, it should open an issue on your repo to help you remember to debug the failure.
 
-Finally, there is an option when manually triggering the workflow to specify variables to update as a json string, see `Updating Values of Template Variables <https://cruft.github.io/cruft/#updating-values-of-template-variables>`__ in the cruft documentation.
+Finally, there is an option when manually triggering the workflow to provide answers to update as YAML, which is passed to ``copier update`` via ``--data-file``.
 
 Using a PAT for workflow file updates
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -49,5 +49,5 @@ Dependabot interaction
 ----------------------
 
 The template also configures GitHub's dependabot for GitHub Actions updates, this is to ensure that any workflows and actions not managed by the template are also kept up to date.
-Any workflows or actions (i.e. anything in ``ci.yml`` by default) should not be updated by dependabot because this will cause conflicts on the next cruft update run.
+Any workflows or actions (i.e. anything in ``ci.yml`` by default) should not be updated by dependabot because this will cause conflicts on the next update run.
 The best thing to do with dependabot is to wait for a package template update and then merge the Dependabot PR after as this should mean only non-template things are included in the dependabot update.

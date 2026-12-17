@@ -11,11 +11,11 @@ def installed_cookiejar(cookiejar_examples):
     path = str(cookiejar_examples.project_path)
 
     subprocess.call(["git", "init", path])
-    subprocess.call(["pip", "install", path])
+    subprocess.call([sys.executable, "-m", "pip", "install", path])
 
     yield cookiejar_examples
 
-    subprocess.call(["pip", "uninstall", "-y", "packagename"])
+    subprocess.call([sys.executable, "-m", "pip", "uninstall", "-y", "packagename"])
 
 
 def test_examples_present(installed_cookiejar):

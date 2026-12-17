@@ -54,10 +54,9 @@ def test_licence(license, lfile, cookies):
     with open(cj.project_path / "licenses" / "LICENSE.rst") as fobj:
         license_content = fobj.readlines()
 
-    base_path = Path(".") / "{{ cookiecutter.package_name }}"
-    base_path /= "licenses"
+    base_path = Path(".") / "template" / "licenses"
     base_path = base_path.resolve()
-    with open(base_path / lfile) as fobj:
+    with open(base_path / (lfile + ".jinja")) as fobj:
         expected_content = fobj.readlines()
 
     assert expected_content[1:11] == license_content[1:11]

@@ -1,0 +1,149 @@
+_subdirectory: template
+_min_copier_version: "9.0.0"
+# Provides the {% now %} tag (used in the license headers); users must
+# `pip install jinja2-time` alongside copier (uv: `uv tool install --with jinja2-time copier`)
+_jinja_extensions:
+  - jinja2_time.TimeExtension
+
+_tasks:
+  - "python3 {{ _copier_conf.src_path }}/post_gen.py"
+
+package_name:
+  type: str
+  default: packagename
+  help: The name of the package.
+
+module_name:
+  type: str
+  default: "{{ package_name|lower|replace(' ', '_')|replace('-', '_') }}"
+  help: The name of the top-level python module (import name).
+
+short_description:
+  type: str
+  default: ""
+  help: A one-sentence description of the project.
+
+author_name:
+  type: str
+  default: ""
+  help: Your name.
+
+author_email:
+  type: str
+  default: ""
+  help: Your email.
+
+project_url:
+  type: str
+  default: ""
+  help: Primary website for the project, leave blank for Sunpy Homepage.
+
+github_repo:
+  type: str
+  default: ""
+  help: user/repo format GitHub repository. Leave blank if project is not on GitHub.
+
+sourcecode_url:
+  type: str
+  default: "{{ 'https://github.com/' + github_repo if github_repo else '' }}"
+  help: URL for source code, i.e. https://github.com/...
+
+download_url:
+  type: str
+  default: "https://pypi.org/project/{{ package_name }}"
+  help: PyPI address for the project, optional.
+
+documentation_url:
+  type: str
+  default: ""
+  help: Documentation URL, optional.
+
+changelog_url:
+  type: str
+  default: ""
+  help: URL for the changelog, optional.
+
+issue_tracker_url:
+  type: str
+  default: "{{ 'https://github.com/' + github_repo + '/issues/' if github_repo else '' }}"
+  help: URL for the issue tracker, optional.
+
+license:
+  type: str
+  default: BSD 3-Clause
+  choices:
+    - BSD 3-Clause
+    - GNU GPL v3+
+    - Apache Software License 2.0
+    - BSD 2-Clause
+    - Other
+
+supported_python_versions:
+  type: str
+  default: "3.12, 3.13, 3.14"
+  help: Comma-separated list of Python versions to test (e.g. '3.12, 3.13, 3.14'). The first sets the install floor; the last is used for devdeps and the update runner.
+
+use_compiled_extensions:
+  type: bool
+  default: false
+  help: Use compiled (Cython) extensions.
+
+enable_dynamic_dev_versions:
+  type: bool
+  default: false
+  help: Enable dynamic dev versions (setuptools-scm based versioning of the _dev module).
+
+include_example_code:
+  type: bool
+  default: false
+  help: Include example code in the generated package.
+
+include_cruft_update_github_workflow:
+  type: bool
+  default: false
+  help: Generate the per-repo self-update workflow that runs the template update weekly and opens a PR.
+
+use_pat_in_cruft_update_workflow:
+  type: bool
+  default: true
+  help: Use a PAT (with workflow scope) instead of the default GITHUB_TOKEN in the self-update workflow.
+
+use_extended_ruff_linting:
+  type: bool
+  default: false
+  help: Use the extended ruff linting rules.
+
+matrix_room_id:
+  type: str
+  default: ""
+  help: A room ID to enable matrix notifications in the CI workflow.
+
+extra_ci_jobs:
+  type: str
+  default: ""
+  help: Comma-separated extra tox CI jobs.
+
+use_sunpy_pr_template:
+  type: bool
+  default: false
+  help: Use the SunPy pull request template.
+
+oldestdeps_uv_resolution:
+  type: str
+  default: lowest-direct
+  help: uv resolution mode for the oldest-dependencies tox environment.
+
+# Computed values (never prompted; private answers are not possible for
+# question names starting with "_" as copier treats those as settings)
+sphinx_theme:
+  type: str
+  default: sunpy
+  when: false
+parent_project:
+  type: str
+  default: ""
+  when: false
+install_requires:
+  type: str
+  default: ""
+  when: false

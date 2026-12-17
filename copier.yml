@@ -1,6 +1,4 @@
 _subdirectory: template
-# Render every file; binary files fall back to a plain copy.
-_templates_suffix: ""
 _min_copier_version: "9.0.0"
 # Provides the {% now %} tag (used in the license headers); users must
 # `pip install jinja2-time` alongside copier (uv: `uv tool install --with jinja2-time copier`)

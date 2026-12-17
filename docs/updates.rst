@@ -3,12 +3,12 @@
 Template Updates
 ================
 
-The package template uses `cruft <https://cruft.github.io/cruft/>`__ to apply incremental updates.
+The package template uses `copier <https://copier.readthedocs.io/en/stable/>`__ to apply incremental updates.
 There are three main ways these updates are applied to your package:
 
 #. **Centralised updater** -- for packages in the SunPy GitHub org (runs from this template repository)
 #. **Per-repo self-update** -- for affiliated packages outside the SunPy GitHub org (opt-in via ``include_cruft_update_github_workflow`` option)
-#. **Manual cruft run** -- You can always run ``cruft update`` at the CLI to pull updates.
+#. **Manual copier run** -- You can always run ``copier update --trust`` at the CLI to pull updates.
 
 The choice between the per-repo and centralised updater is based on whether your package lives in the SunPy GitHub organization.
 

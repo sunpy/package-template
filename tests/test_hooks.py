@@ -56,7 +56,7 @@ def test_licence(license, lfile, cookies):
 
     base_path = Path(".") / "template" / "licenses"
     base_path = base_path.resolve()
-    with open(base_path / lfile) as fobj:
+    with open(base_path / (lfile + ".jinja")) as fobj:
         expected_content = fobj.readlines()
 
     assert expected_content[1:11] == license_content[1:11]

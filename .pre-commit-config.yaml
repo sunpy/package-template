@@ -9,10 +9,10 @@ repos:
       - id: mixed-line-ending
       # Ignore the template for checks which will be confused by jinja syntax
       - id: check-ast
-        exclude: "{{ cookiecutter.package_name }}"
+        exclude: "template"
       - id: check-yaml
-        exclude: "{{ cookiecutter.package_name }}"
+        exclude: "template"
       - id: debug-statements
-        exclude: "{{ cookiecutter.package_name }}"
+        exclude: "template"
 ci:
   autofix_prs: false
